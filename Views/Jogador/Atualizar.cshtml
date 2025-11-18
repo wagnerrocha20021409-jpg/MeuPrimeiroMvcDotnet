@@ -1,0 +1,21 @@
+@page
+
+
+<h1>Tela de  Atualizar Jogador</h1>
+
+<div>
+     <form method="PUT" asp-action="AtualizarJogador" asp-controller="Jogador">
+        <input type="hidden" name="Id" value="@ViewBag.Jogador.Id">
+        <div class="form-control">
+            <label for="nome">Nome do Jogador</label>
+            <input type="text" name="Nome" value="@ViewBag.Jogador.Nome">
+        </div>
+
+        <div class="form-control">
+            <label for="Email">Email da equipe</label>
+            <input type="text" name="Email" value="@ViewBag.Jogador.Email">
+        </div>
+        <button class="btn btn-primary" type="submit">Atualizar</button>
+      
+    </form>
+</div>

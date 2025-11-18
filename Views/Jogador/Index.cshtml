@@ -1,0 +1,65 @@
+@page
+
+
+<div>
+<h1>Tela de Jogador</h1>
+        @*formulario de cadastro de Equipe*@
+    <form method="POST" asp-action="CadastrarJogador" asp-controller="Jogador">
+        <div class="form-control">
+            <label for="nome">Nome do Jogador</label>
+            <input type="text" name="Nome">
+        </div>
+
+        <div class="form-control">
+            <label for="Email">Email do Jogador</label>
+            <input type="text" name="Email">
+        </div>
+
+        <div class="form-control">
+            <label for="Senha">Senha do Jogador</label>
+            <input type="Password" name="Senha">
+        </div>
+           <div class="form-control">
+            <select class="form-select" name="idequipe">
+                <option >Selecione uma equipe</option>
+                    @foreach(Equipe equipe in ViewBag.listaequipes)
+                {
+                    <option value="@equipe.Id">@equipe.Nome</option>
+                }
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Cadastrar</button>
+    </form>
+
+        <table class="table table-striped">
+        <thead>
+            <th>id</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Senha</th>
+            <th>Excluir</th>
+
+        </thead>
+        <tbody>
+
+            @foreach (Jogador jogador in ViewBag.listajogador)
+            {
+                <tr>
+                    <td>@jogador.Id</td>
+                    <td>@jogador.Nome</td>
+                    <td>@jogador.Email</td>
+                    <td>@jogador.Senha</td>
+                    @*Forma de eu conseguir acessar os dados da equipe relacionados com jogador*@
+                    <td>@jogador.IdEquipeNavigation?.Nome</td>
+                    <td>
+                    <a class="btn btn-primary" href="/Jogador/Atualizar/@jogador.Id">Atualizar</a>
+
+                    <a class="btn btn-danger" asp-action="ExcluirJogador" asp-asp-controller="Jogador" asp-route-id="@jogador.Id">Excluir</a>
+
+                    </td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+</div>

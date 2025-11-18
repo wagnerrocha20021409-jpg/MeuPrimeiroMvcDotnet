@@ -1,0 +1,45 @@
+@page
+
+
+<div>
+    <h1>Tela de equipe</h1>
+
+    @*formulario de cadastro de Equipe*@
+    <form method="POST" asp-action="CadastrarEquipe" asp-controller="Equipe" enctype="multipart/form-data">
+        <div class="form-control">
+            <label for="nome">Nome da equipe</label>
+            <input type="text" name="Nome" >
+        </div>
+
+        <div class="form-control">
+            <label for="Imagem">Imagem da equipe</label>
+            <input type="file" name="Imagem" >
+        </div>
+        <button class="btn btn-primary" type="submit">Cadastrar</button>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <th>id</th>
+            <th>Nome</th>
+            <th>Imagens</th>
+            <th>Ações</th>
+        </thead>
+        <tbody>
+
+            @foreach (Equipe equipe in ViewBag.listaequipes)
+            {
+                <tr>
+                    <td>@equipe.Id</td>
+                    <td>@equipe.Nome</td>
+                    <td>@equipe.Imagem</td>
+                    <td>
+                    <a class="btn btn-primary" href="/Equipe/Atualizar/@equipe.Id">Atualizar</a>
+                    @*Passando para função de excluir a referencia do id da equipe*@
+                    <a class= "btn btn-danger" asp-action="ExcluirEquipe" asp-asp-controller="Equipe" asp-route-Id="@equipe.Id">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
